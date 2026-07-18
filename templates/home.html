@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>홈</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>
+
+안녕하세요 😊 {{ nickname }}님
+
+</h2>
+
+<div class="menu">
+
+    <a href="/ai" class="card">
+        🤖<br>AI 상담
+    </a>
+
+    <a href="/expert" class="card">
+        👨‍⚕<br>전문가 상담
+    </a>
+
+    <a href="/peer" class="card">
+        👥<br>또래 상담
+    </a>
+
+    <a href="/peer_history" class="card">
+        📂<br>내 또래 상담 기록
+    </a>
+
+    <a href="/board" class="card">
+        📝<br>고민 게시판
+    </a>
+
+    <a href="/comfort" class="card">
+        🍀<br>위로의 말
+    </a>
+
+    <a href="/history" class="card">
+        📂<br>내 상담 기록
+    </a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

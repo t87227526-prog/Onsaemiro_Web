@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>온새미로</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌿 온새미로</h1>
+
+<p>
+혼자가 아니에요.<br>
+언제나 당신의 이야기를<br>
+들려주세요.
+</p>
+
+<form action="/home" method="post">
+
+<input
+type="text"
+name="nickname"
+placeholder="별명을 입력하세요."
+required>
+
+<button>
+
+<br><br>
+
+<a href="/admin">
+
+관리자 로그인
+
+</a>
+
+시작하기
+
+</button>
+
+</form>
+
+<div class="admin">
+
+관리자
+
+</div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>또래 상담 관리</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>👥 또래 상담 관리</h2>
+
+<hr>
+
+{% if rooms %}
+
+    {% for r in rooms %}
+
+    <div class="comment">
+
+    <h3>
+    👤 {{ r["room"] }}
+    </h3>
+
+
+    <p>
+
+    상태 :
+
+    {% if r["status"] == "상담 중" %}
+
+    🟢 상담 중
+
+    {% else %}
+
+    🔵 상담 완료
+
+    {% endif %}
+
+    </p>
+
+
+    <a href="/peer_chat/{{ r['room'] }}">
+
+    <button>
+
+    채팅하기
+
+    </button>
+
+    </a>
+
+
+    </div>
+
+    <hr>
+
+
+    {% endfor %}
+
+{% else %}
+
+<p>상담 중인 학생이 없습니다.</p>
+
+{% endif %}
+
+<br>
+
+<a href="/admin_home">
+
+← 관리자 홈
+
+</a>
+
+</div>
+
+</body>
+
+</html>

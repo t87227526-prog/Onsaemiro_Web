@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>고민 보기</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>
+{{ post["title"] }}
+</h2>
+
+<p>
+
+<b>작성자 :</b> {{ post["nickname"] }}
+
+</p>
+
+<p>
+
+<b>조회수 :</b> {{ post["views"] }}
+
+</p>
+
+<p>
+
+❤️ 공감 :
+{{ post["likes"] }}
+
+</p>
+
+<a href="/like/{{ post['id'] }}">
+
+<button>
+
+❤️ 공감하기
+
+<p style="color:gray;">
+한 게시글에는 한 번만 공감할 수 있습니다.
+</p>
+
+</button>
+
+</a>
+
+<hr>
+
+<p>
+{{ post["content"] }}
+</p>
+
+<hr>
+
+<h3>💬 댓글</h3>
+
+{% if comments %}
+
+    {% for c in comments %}
+
+        <div class="comment">
+
+            <b>{{ c["nickname"] }}</b><br>
+
+            {{ c["comment"] }}
+
+            <br><br>
+
+            {% if session.get("nickname") == c["nickname"] %}
+
+            <a href="/comment_delete/{{ c['id'] }}/{{ post['id'] }}"
+            onclick="return confirm('댓글을 삭제하시겠습니까?')">
+
+                <button style="background:red; color:white;">
+                    댓글 삭제
+                </button>
+
+            </a>
+
+            {% endif %}
+
+            <hr>
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+<p>아직 댓글이 없습니다.</p>
+
+{% endif %}
+
+<form action="/comment/{{ post['id'] }}" method="POST">
+
+<textarea
+name="comment"
+rows="3"
+placeholder="댓글을 입력하세요."
+required></textarea>
+
+<br><br>
+
+<button type="submit">
+
+댓글 등록
+
+</button>
+
+</form>
+
+<br>
+
+<a href="/board">
+    ← 게시판으로
+</a>
+
+<br><br>
+
+{% if session.get("nickname") == post["nickname"] %}
+
+<a href="/delete/{{ post['id'] }}"
+   onclick="return confirm('정말 삭제하시겠습니까?')">
+
+    <button style="background:red; color:white;">
+        🗑 삭제하기
+    </button>
+
+</a>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>

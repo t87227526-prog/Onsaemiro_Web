@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>게시글 관리</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>
+
+📝 게시글 관리
+
+</h2>
+
+{% for post in posts %}
+
+<div class="card">
+
+<h3>
+
+{{ post["title"] }}
+
+</h3>
+
+<p>
+
+작성자 :
+{{ post["nickname"] }}
+
+</p>
+
+<p>
+
+조회수 :
+{{ post["views"] }}
+
+</p>
+
+<p>
+
+❤️
+{{ post["likes"] }}
+
+</p>
+
+<a href="/admin_delete/{{ post['id'] }}"
+onclick="return confirm('삭제하시겠습니까?')">
+
+<button>
+
+삭제
+
+</button>
+
+</a>
+
+</div>
+
+<hr>
+
+{% endfor %}
+
+<br>
+
+<a href="/admin_home">
+
+← 관리자 홈
+
+</a>
+
+</div>
+
+</body>
+
+</html>

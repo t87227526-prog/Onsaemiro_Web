@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>전문가 상담</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>👩‍🏫 전문가 상담</h2>
+
+<p><b>담당 전문상담교사</b></p>
+
+<hr>
+
+<form action="/expert_apply" method="POST">
+
+<p>상담 제목</p>
+
+<input
+type="text"
+name="title"
+required>
+
+<br><br>
+
+<p>상담 내용</p>
+
+<textarea
+name="content"
+rows="8"
+required></textarea>
+
+<br><br>
+
+<p>희망 날짜</p>
+
+<input
+type="date"
+name="hope_date"
+required>
+
+<br><br>
+
+<button type="submit">
+
+상담 신청
+
+</button>
+
+</form>
+
+<br>
+
+<a href="/menu">
+
+← 홈으로
+
+</a>
+
+</div>
+
+</body>
+
+</html>

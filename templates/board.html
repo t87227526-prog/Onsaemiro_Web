@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>고민 게시판</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>📝 고민 게시판</h2>
+
+<a href="/write">
+➕ 고민 작성
+</a>
+
+<hr>
+
+{% for post in posts %}
+
+<h3>
+
+<a href="/post/{{ post['id'] }}">
+
+{{ post["title"] }}
+
+</a>
+
+</h3>
+
+<p>
+
+작성자 : {{ post["nickname"] }}
+
+</p>
+
+<p>
+
+조회수 : {{ post["views"] }}
+
+</p>
+
+<p>
+
+❤️ 공감 :
+{{ post["likes"] }}
+
+</p>
+
+<hr>
+
+{% endfor %}
+
+<a href="/menu">
+
+← 홈
+
+</a>
+
+</div>
+
+</body>
+
+</html>

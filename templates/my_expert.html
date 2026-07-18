@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>내 상담 내역</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>📋 내 상담 내역</h2>
+
+<hr>
+
+{% if requests %}
+
+    {% for r in requests %}
+
+        <div class="comment">
+
+            <b>상담 제목</b>
+
+            <p>{{ r["title"] }}</p>
+
+            <b>상담 내용</b>
+
+            <p>{{ r["content"] }}</p>
+
+            <b>희망 날짜</b>
+
+            <p>{{ r["hope_date"] }}</p>
+
+            <b>상태</b>
+
+            <p>
+
+            {% if r["status"] == "접수" %}
+
+                🟡 접수
+
+            {% else %}
+
+                🟢 상담 완료
+
+            {% endif %}
+
+            </p>
+
+            <hr>
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+<p>신청한 상담이 없습니다.</p>
+
+{% endif %}
+
+<br>
+
+<a href="/menu">
+
+← 홈으로
+
+</a>
+
+</div>
+
+</body>
+
+</html>

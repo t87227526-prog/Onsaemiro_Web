@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>전문가 상담 신청</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>👩‍🏫 전문가 상담 신청 목록</h2>
+
+<hr>
+
+{% if requests %}
+
+{% for r in requests %}
+
+<div class="comment">
+
+<b>신청자 :</b> {{ r["nickname"] }}
+
+<br><br>
+
+<b>제목 :</b> {{ r["title"] }}
+
+<br><br>
+
+<b>내용 :</b>
+
+<p>{{ r["content"] }}</p>
+
+<b>희망 날짜 :</b>
+
+{{ r["hope_date"] }}
+
+<br><br>
+
+<b>상태 :</b>
+
+{{ r["status"] }}
+
+<br><br>
+
+{% if r["status"] == "접수" %}
+
+<a href="/expert_complete/{{ r['id'] }}">
+
+<button>
+
+상담 완료
+
+</button>
+
+</a>
+
+{% endif %}
+
+<hr>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<p>상담 신청이 없습니다.</p>
+
+{% endif %}
+
+<a href="/admin_home">
+
+← 관리자 홈
+
+</a>
+
+</div>
+
+</body>
+
+</html>

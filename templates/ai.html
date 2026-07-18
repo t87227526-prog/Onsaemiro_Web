@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>AI 상담</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <h2>🤖 온새미로 AI 상담</h2>
+
+    <div id="chat-box">
+
+        <div class="ai-message">
+            안녕하세요 😊<br>
+            저는 온새미로 AI 상담사입니다.<br><br>
+            오늘 어떤 고민이 있으신가요?
+        </div>
+
+    </div>
+
+    <div class="input-area">
+
+        <input
+            type="text"
+            id="message"
+            placeholder="메시지를 입력하세요"
+            onkeypress="if(event.key==='Enter') sendMessage()">
+
+        <button onclick="sendMessage()">
+            전송
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+async function sendMessage(){
+
+    let input = document.getElementById("message");
+    let text = input.value.trim();
+
+    if(text=="") return;
+
+    let chat = document.getElementById("chat-box");
+
+    // 사용자 말풍선
+    chat.innerHTML += `
+        <div class="user-message">
+            ${text}
+        </div>
+    `;
+
+    input.value="";
+
+    // 아래로 스크롤
+    chat.scrollTop = chat.scrollHeight;
+
+    fetch("/chat", {
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify({
+            message:text
+        })
+
+    });
+
+    let data = await response.json();
+
+    // AI 답변 출력
+    chat.innerHTML += `
+        <div class="ai-message">
+            ${data.reply}
+        </div>
+    `;
+
+    // 아래로 스크롤
+    chat.scrollTop = chat.scrollHeight;
+
+}
+
+</script>
+
+</body>
+
+</html>

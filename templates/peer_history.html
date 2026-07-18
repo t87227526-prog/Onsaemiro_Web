@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>내 또래 상담 기록</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>
+📂 내 또래 상담 기록
+</h2>
+
+
+<p>
+나의 또래 상담 내역을 확인할 수 있습니다.
+</p>
+
+
+<hr>
+
+
+
+{% if rooms %}
+
+
+
+{% for r in rooms %}
+
+
+<div class="card">
+
+
+<h3>
+👥 또래 상담
+</h3>
+
+
+<p>
+상담 상대 : 또래 상담사
+</p>
+
+
+<p>
+
+상태 :
+
+{% if r["status"] == "상담 중" %}
+
+<span style="color:green;">
+🟢 상담 중
+</span>
+
+{% else %}
+
+<span style="color:blue;">
+🔵 상담 완료
+</span>
+
+{% endif %}
+
+</p>
+
+
+<a href="/peer_chat/{{ r['room'] }}">
+
+<button>
+
+💬 상담 보기
+
+</button>
+
+</a>
+
+
+</div>
+
+
+<br>
+
+
+{% endfor %}
+
+
+
+{% else %}
+
+
+<div class="card">
+
+<p>
+아직 진행한 또래 상담이 없습니다.
+</p>
+
+<a href="/peer">
+
+<button>
+
+새 상담 시작하기
+
+</button>
+
+</a>
+
+
+</div>
+
+
+{% endif %}
+
+
+
+<br>
+
+
+<a href="/menu">
+
+← 홈으로
+
+</a>
+
+
+
+</div>
+
+
+</body>
+
+</html>

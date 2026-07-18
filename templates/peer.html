@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>또래 상담</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="chat-container">
+
+<h2>👥 또래 상담</h2>
+
+<div id="chat-box">
+
+    <div class="peer-message">
+        안녕하세요 😊<br>
+        또래상담사입니다.<br><br>
+        편하게 고민을 이야기해주세요.
+    </div>
+
+    {% for m in messages %}
+
+    {% if m["sender"] == session["nickname"] %}
+
+        <div class="user-message">
+            {{ m["message"] }}
+        </div>
+
+    {% else %}
+
+        <div class="peer-message">
+            {{ m["message"] }}
+        </div>
+
+    {% endif %}
+
+{% endfor %}
+
+</div>
+
+<div class="input-area">
+
+<input
+type="text"
+id="message"
+placeholder="메시지를 입력하세요.">
+
+<button onclick="sendMessage()">
+
+전송
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+async function sendMessage(){
+
+    let input = document.getElementById("message");
+
+    let text = input.value.trim();
+
+    if(text=="") return;
+
+
+    await fetch("/peer_send",{
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/x-www-form-urlencoded"
+        },
+
+        body:"message="+encodeURIComponent(text)
+
+    });
+
+
+    input.value="";
+
+    loadMessages();
+
+}
+
+
+
+async function loadMessages(){
+
+    let response = await fetch(
+        "/peer_messages/{{ session['nickname'] }}"
+    );
+
+
+    let data = await response.json();
+
+
+    let chat = document.getElementById("chat-box");
+
+
+    chat.innerHTML="";
+
+
+    data.forEach(function(m){
+
+
+        if(m.sender == "{{ session['nickname'] }}"){
+
+
+            chat.innerHTML += `
+
+            <div class="user-message">
+                ${m.message}
+            </div>
+
+            `;
+
+
+        }else{
+
+
+            chat.innerHTML += `
+
+            <div class="peer-message">
+                ${m.message}
+            </div>
+
+            `;
+
+
+        }
+
+
+    });
+
+
+    chat.scrollTop = chat.scrollHeight;
+
+}
+
+
+
+// 처음 실행
+loadMessages();
+
+
+// 3초마다 확인
+setInterval(loadMessages,3000);
+
+
+</script>
+
+</body>
+
+</html>

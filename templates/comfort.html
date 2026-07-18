@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>위로의 말</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>
+🍀 위로의 말
+</h2>
+
+
+<div class="clover-card">
+
+<div class="clover-button" onclick="showComfort()">
+🍀
+</div>
+
+<p id="comfort-text">
+
+🍀 네잎클로버를 눌러 위로를 받아보세요.
+
+</p>
+
+</div>
+
+
+
+<br>
+
+<br><br>
+
+
+<a href="/menu">
+
+← 홈으로
+
+</a>
+
+
+</div>
+
+
+
+<script>
+
+const comfortMessages = [
+
+"오늘도 충분히 잘하고 있어요. 🍀",
+
+"힘든 순간도 지나가고, 더 성장하는 시간이 될 거예요.",
+
+"작은 노력들이 모여 멋진 변화를 만들어요.",
+
+"지금까지 온 것만으로도 정말 대단해요.",
+
+"천천히 가도 괜찮아요. 당신의 속도가 가장 중요해요."
+
+];
+
+
+function showComfort(){
+
+    let random =
+    Math.floor(Math.random() * comfortMessages.length);
+
+
+    document.getElementById("comfort-text").innerHTML =
+    comfortMessages[random];
+
+}
+
+</script>
+
+
+</body>
+
+</html>
